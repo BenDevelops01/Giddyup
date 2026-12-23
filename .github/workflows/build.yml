@@ -1,0 +1,21 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app
+        run: ./build.sh
+      - name: Zip it
+        run: ditto -c -k --keepParent build/Giddyup.app Giddyup.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Giddyup
+          path: Giddyup.zip
