@@ -7,14 +7,21 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Swift version
+        run: swiftc --version
       - name: Build the app
-        run: ./build.sh
+        run: ./Scripts/build.sh
       - name: Zip it
         run: ditto -c -k --keepParent build/Giddyup.app Giddyup.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Giddyup
+          name: Giddyup-${{ matrix.os }}
           path: Giddyup.zip

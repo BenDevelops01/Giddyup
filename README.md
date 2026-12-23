@@ -1,68 +1,62 @@
-# 🏇 Giddyup
+# 🤠 Giddyup
 
-A tiny floating buddy that pops up **every time you use Claude on your Mac**, ready for you to crack the whip (or cheer it on) to make Claude "go faster".
+Crack a whip at Claude to make it "go faster". Giddyup is a menu bar app for your Mac that turns your cursor into an animated bullwhip **whenever the Claude desktop app is in front**, and hides it as soon as you switch to anything else.
 
-Meet **Zip**, a little round orange sprinter in a blue sweatband. Click Zip and the whip cracks, Zip yelps, starts running, and the hype meter climbs. Keep clicking and Zip hits MAXIMUM OVERDRIVE.
+Click anywhere in Claude: the whip strikes, sparks fly, you hear a real whip crack, and a roast pops up.
 
-> **Honest disclaimer:** this is purely for fun. Whipping Zip does not make Claude's model respond any faster. It does make waiting a lot more entertaining.
+> **Honest disclaimer:** this is just for fun. Whipping does not make Claude respond any faster. The Claude desktop app has no plugin system, so Giddyup runs alongside it as its own small app and watches which app is in front.
 
-## What it does
+Giddyup is based on [Whip](https://github.com/matejdokumentuj/whip) by Matěj Richter (MIT License). All the whip animation, sounds and roasts are his work. Giddyup's changes:
 
-- **Appears automatically** whenever the Claude desktop app is the app in front, and hides when you switch away.
-- Optional: also show it in terminals and editors where you run **Claude Code** (Terminal, iTerm2, Warp, Ghostty, kitty, WezTerm, Alacritty, VS Code, Cursor, Zed).
-- **Click** Zip to crack the whip (with a synthesized whip-crack sound).
-- **Option-click** or **right-click → Cheer** for hearts and encouragement instead.
-- **Drag** Zip anywhere. The spot is remembered.
-- **Hype meter** fills as you whip and slowly cools down. A lifetime whip counter keeps score.
-- Never steals focus from Claude: clicking Zip doesn't move your cursor out of the chat box.
-- Lives in your **menu bar** (rabbit icon), with no Dock icon.
+- Shows the whip **only in the Claude desktop app** by default (no special permissions needed).
+- A menu to choose where it shows: Claude app only, any AI app or browser tab, or everywhere.
+- **Open at Login**, turned on the first time you open it from Applications, so the whip is always ready when you open Claude.
 
 ## Install (about 2 minutes)
 
 You need macOS 13 (Ventura) or newer.
 
-1. **Install Apple's command line tools** (skip if you already have Xcode or have used `git` before). Open Terminal and run:
+1. **Install Apple's command line tools** (skip if you already have Xcode). In Terminal, run:
    ```bash
    xcode-select --install
    ```
-2. **Get the code.** Either download it (green **Code** button → **Download ZIP**, then unzip it), or clone it:
+2. **Get the code**, either with the green **Code** button → **Download ZIP** (then unzip it), or:
    ```bash
    git clone https://github.com/BenDevelops01/Giddyup.git giddyup
    ```
-3. **Build and install it.** In Terminal, go into the folder and run the build script:
+3. **Build and install it:**
    ```bash
    cd giddyup
    ./build.sh --install
    ```
-   This builds `Giddyup.app`, copies it to `/Applications` and opens it.
-4. **Open Claude.** Zip shows up in the bottom-right corner. Click to whip!
-5. Optional: click the rabbit in the menu bar → **Open at login**, so Zip is always there when you use Claude.
+   This builds `Giddyup.app`, copies it to `/Applications` and opens it. A 🤠 appears in your menu bar.
+4. **Open Claude** and click anywhere. CRACK!
 
-## Menu bar options
+If the build fails, copy the red error lines from Terminal and open an issue (or send them to whoever is helping you).
+
+## Menu bar options (click the 🤠)
 
 | Option | What it does |
 | --- | --- |
-| Crack the whip / Cheer Zip on | Same as clicking Zip |
-| Show the buddy | Only with the Claude app (default), with Claude + terminals, or always |
-| Whip sound | Turn the crack sound on or off |
-| Open at login | Start Giddyup when your Mac starts |
-| Show buddy now / Reset buddy position | Bring Zip back, or move it back to the corner |
-| Quit Giddyup | Bye Zip |
-
-Right-click Zip → **Hide until next time** hides it until you switch away from Claude and back.
+| Enabled | Turn Giddyup on or off |
+| Whip Cursor | Show or hide the bullwhip cursor |
+| Motivational Lines | Turn the roasts on or off |
+| Show in the Claude App Only | Default. The whip appears only while the Claude desktop app is in front |
+| Show in Any AI App or Tab | Also ChatGPT, Cursor, AI browser tabs and terminals running Claude Code. macOS may ask permission to read browser tab titles |
+| Show Everywhere | The whip is always on |
+| Open at Login | Start Giddyup when your Mac starts |
+| Tip Whip's Original Author 🌮 | Opens Matěj's Ko-fi page |
 
 ## Uninstall
 
-Quit Giddyup from the menu bar, then drag `/Applications/Giddyup.app` to the Trash.
+Click 🤠 → turn off **Open at Login** → **Quit**, then drag `/Applications/Giddyup.app` to the Trash.
 
-## How it works
+## Notes
 
-Giddyup is a small native Swift/SwiftUI app. It listens for macOS "app became active" events, and when the frontmost app is Claude (`com.anthropic.claudefordesktop`), it shows a borderless, non-activating floating window with Zip in it. Nothing is sent anywhere, it doesn't read your screen, and it needs no special permissions.
-
-The whip sound is generated by `tools/make_whip_sound.py`, so there are no third-party assets.
-
-Giddyup is an unofficial fan project and is not made by or affiliated with Anthropic.
+- Single Swift file, no dependencies, built with plain `swiftc` (`Scripts/build.sh`).
+- No data collection and no network requests.
+- Unofficial fan project, not made by or affiliated with Anthropic.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE), which keeps the original Whip copyright notice.
