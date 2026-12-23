@@ -53,16 +53,16 @@ struct BuddyView: View {
     }
 }
 
-/// Zip: an original little mint sprinter with a red sweatband.
+/// Zip: an original little orange sprinter with a blue sweatband.
 struct ZipView: View {
     let startled: Bool
     let blink: Bool
     let running: Bool
     let runPhase: Bool
 
-    private let skinTop = Color(red: 0.42, green: 0.86, blue: 0.78)
-    private let skinBottom = Color(red: 0.16, green: 0.64, blue: 0.62)
-    private let band = Color(red: 0.93, green: 0.23, blue: 0.30)
+    private let skinTop = Color(red: 1.00, green: 0.66, blue: 0.36)
+    private let skinBottom = Color(red: 0.91, green: 0.42, blue: 0.20)
+    private let band = Color(red: 0.20, green: 0.55, blue: 0.95)
 
     var body: some View {
         ZStack {
@@ -121,7 +121,7 @@ struct ZipView: View {
             Ellipse().fill(Color(red: 0.25, green: 0.10, blue: 0.12)).frame(width: 10, height: 12)
         } else {
             Smile()
-                .stroke(Color(red: 0.12, green: 0.20, blue: 0.22), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                .stroke(Color(red: 0.30, green: 0.12, blue: 0.06), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                 .frame(width: 18, height: 7)
         }
     }
