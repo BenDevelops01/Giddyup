@@ -25,11 +25,10 @@ You need macOS 13 (Ventura) or newer.
    ```bash
    xcode-select --install
    ```
-2. **Get the code.** The repo is private, so be signed in to GitHub. Either download it (green **Code** button → **Download ZIP**, then unzip it), or clone it:
+2. **Get the code.** Either download it (green **Code** button → **Download ZIP**, then unzip it), or clone it:
    ```bash
-   git clone https://github.com/BenDevelops01/giddyup.git
+   git clone https://github.com/BenDevelops01/Giddyup.git giddyup
    ```
-   (Git will ask you to sign in. If you have the GitHub CLI, `gh repo clone BenDevelops01/giddyup` also works.)
 3. **Build and install it.** In Terminal, go into the folder and run the build script:
    ```bash
    cd giddyup
